@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOSL601 Study Hub</title>
+<meta name="claude:search" content="A bilingual Arabic and English study website for the Operating Systems Lab course. Students read a summary of each topic, such as Active Directory, Group Policy, RAID, NTFS, Linux permissions, Hyper-V, ESXi and LVM, then take a scored multiple-choice quiz. It also has a mixed mock exam, a glossary and lab tasks, and saves quiz scores in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a24);--panel:light-dark(#f2f6f9,#16242f);--ink:light-dark(#13202b,#e7eef3);--mute:light-dark(#5a6b78,#9db0bd);--navy:light-dark(#1f3a5f,#8fb4e0);--teal:light-dark(#1f7a76,#5cc7c0);--accent:#ffcf3f;--line:light-dark(#d6e0e8,#2a3b48);--ok:light-dark(#1d7d46,#5fd394);--bad:light-dark(#b3322c,#ff8a80);--code:light-dark(#f4f6f8,#0b141c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--teal)}
+pre,.tw,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace;font-size:.9em}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+pre code{overflow-wrap:normal;white-space:pre}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 18px}
+:root{--navy-solid:#1f3a5f}
+header{background:#1f3a5f}
+header .brand{font-weight:700;font-size:18px;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center}
+header .brand b{background:var(--accent);color:#1f3a5f;border-radius:6px;padding:1px 8px;font-size:14px}
+header nav{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+header nav a,header nav button{color:#fff;text-decoration:none;border:1px solid #ffffff55;background:transparent;border-radius:8px;padding:8px 12px;min-height:40px;font-size:14px}
+@media(max-width:600px){header{padding:8px 10px;gap:6px}header .brand span{display:none}header nav{gap:5px}header nav a,header nav button{padding:6px 9px;font-size:13px;min-height:38px}}
+header nav button.lang{background:var(--accent);color:#1f3a5f;border-color:var(--accent);font-weight:700}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
+aside{border-inline-end:1px solid var(--line);padding:18px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
+aside h4{margin:4px 10px 8px;font-size:13px;color:var(--mute);font-weight:600}
+aside a{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px}
+aside a:hover{background:var(--panel)}aside a.on{background:var(--teal);color:#fff}
+aside a .sc{font-size:12px;border-radius:20px;padding:1px 8px;background:var(--panel);color:var(--mute);white-space:nowrap}
+aside a.on .sc{background:#ffffff33;color:#fff}
+main{padding:24px clamp(16px,3vw,40px) 60px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;gap:6px;padding:10px}aside h4{display:none}aside a{flex:none}}
+</style>
+<header>
+  <a class="brand" href="#home"><b>NOSL601</b><span data-t="brand">Study Hub</span></a>
+  <nav>
+    <a href="#mock" data-t="mock">Mock exam</a>
+    <a href="#extras" data-t="extras">Glossary &amp; labs</a>
+    <button class="lang" id="langBtn" type="button">عربي</button>
+  </nav>
+</header>
+<div class="wrap">
+<aside id="side"><h4 data-t="topics">Topics</h4></aside>
+<style>
+.hero{background:#1f3a5f;color:#fff;border-radius:16px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(30px,4.5vw,48px);line-height:1.08;margin:0 0 12px}
+.hero p{color:#d8e4ef;margin:0 0 18px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:600;text-decoration:none;background:var(--teal);color:#fff}
+.btn.y{background:var(--accent);color:#1f3a5f}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.ring{display:grid;place-items:center}
+.ring .big{font-size:56px;font-weight:700;color:var(--accent);line-height:1}
+.ring small{color:#d8e4ef}
+.bar{height:10px;background:#ffffff26;border-radius:10px;overflow:hidden;width:100%;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.card:hover{border-color:var(--teal)}
+.card .n{color:var(--teal);font-weight:700;font-size:13px}.card h3{margin:0;font-size:17px;line-height:1.3}
+.card .bar{background:var(--panel)}.card .bar i{background:var(--teal)}
+.card small{color:var(--mute)}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="view"><p>Loading…</p></main>
+</div>
+<style>
+.t-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--teal);padding-bottom:12px;margin-bottom:18px}
+.t-head h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.1;color:var(--navy)}
+.t-head .n{color:var(--teal);font-weight:700}
+.tabs{display:flex;gap:6px}
+.tabs a{padding:9px 16px;border-radius:9px;text-decoration:none;color:var(--ink);border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+.tabs a.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.study{max-width:900px}
+.study h3{color:var(--teal);margin:26px 0 8px;font-size:20px}
+.study table{border-collapse:collapse;width:100%;font-size:14.5px;margin:6px 0 14px}
+.study th{background:#1f3a5f;color:#fff;text-align:start;padding:8px 10px;font-weight:600}
+.study td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.study tr:nth-child(even) td{background:var(--panel)}
+.study td{unicode-bidi:plaintext}
+.tip{background:light-dark(#fff6d6,#3a3214);border-inline-start:5px solid var(--accent);border-radius:8px;padding:12px 14px;margin:16px 0}
+.diagram{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;margin:20px 0;direction:ltr}
+.box{border-radius:12px;padding:6px 18px 10px;margin:18px 0;border:1px solid var(--line)}
+.box h4{margin:12px 0 6px;font-size:16px}
+.box.ex{background:light-dark(#eaf5f4,#122a2a)}.box.ex h4{color:var(--teal)}
+.box.mi{background:light-dark(#fcecec,#2e1716)}.box.mi h4{color:var(--bad)}
+.box.li{background:light-dark(#eef3fb,#14213a)}.box.li h4{color:var(--navy)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+</style>
+<style>
+.quiz{max-width:780px}
+.qmeta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px;gap:10px;flex-wrap:wrap}
+.qprog{height:8px;background:var(--panel);border-radius:8px;overflow:hidden;margin-bottom:18px}.qprog i{display:block;height:100%;background:var(--teal)}
+.qtext{font-size:19px;font-weight:600;line-height:1.45;margin:0 0 16px}
+.bank{font-size:12px;background:var(--accent);color:#1f3a5f;border-radius:20px;padding:1px 8px;font-weight:700;vertical-align:middle}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:13px 16px;min-height:52px;display:flex;gap:12px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-weight:700;font-size:14px}
+.opt.ok{border-color:var(--ok);background:light-dark(#e6f6ec,#123222)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:light-dark(#fdeceb,#371816)}.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:12px;padding:12px 16px;background:var(--panel)}
+.fb b.ok{color:var(--ok)}.fb b.bad{color:var(--bad)}
+.qnav{display:flex;justify-content:flex-end;margin-top:16px}
+.result{text-align:center;padding:30px 20px;border:1px solid var(--line);border-radius:16px}
+.result .big{font-size:64px;font-weight:700;color:var(--teal);line-height:1}
+.result .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.review{margin-top:24px;text-align:start}.review li{margin-bottom:12px}
+.bytopic{display:grid;gap:8px;margin-top:18px;text-align:start}
+.bytopic div{display:grid;grid-template-columns:minmax(0,1fr) 120px 50px;gap:10px;align-items:center;font-size:14px}
+.bytopic .bar{background:var(--panel);margin:0}.bytopic .bar i{background:var(--teal)}
+</style>
+<script>
+{
+const S = { // UI strings
+ en:{brand:"Study Hub",mock:"Mock exam",extras:"Glossary & labs",topics:"Topics",heroT:"Operating Systems Lab — study, then test yourself",
+  heroP:"13 topics from Active Directory to LVM. Read each summary with its worked example and official links, then take the topic quiz. Your best scores are saved in this browser.",
+  start:"Start with topic 1",mockBtn:"Take a 30-question mock exam",overall:"overall mastery",of:"of",questions:"questions",best:"best",notyet:"not tried",
+  study:"Study",quiz:"Quiz",example:"Worked example",mistakes:"Common mistakes",links:"Further reading",prev:"Previous",next:"Next topic",
+  q:"Question",score:"Score",correct:"Correct!",wrong:"Not quite.",answer:"The answer is",nextQ:"Next question",finish:"See result",
+  done:"Quiz finished",retake:"Retake quiz",backStudy:"Back to study",review:"Review your mistakes",perfect:"Perfect score — every answer correct.",
+  mockT:"Mock exam",mockP:"30 random questions from all topics, like a real exam. Results are shown per topic so you know what to revise.",begin:"Begin",byTopic:"Score by topic",
+  gloss:"Glossary",term:"Term",meaning:"Meaning",labs:"Hands-on lab tasks",labsP:"Do these in virtual machines (Hyper-V, VirtualBox or VMware Workstation). Each takes about 20–40 minutes.",
+  res:"Free practice resources",reset:"Reset my scores",bankNote:"From the course bank",tip:"Exam tip:"},
+ ar:{brand:"منصة الدراسة",mock:"امتحان تجريبي",extras:"المصطلحات والتمارين",topics:"المواضيع",heroT:"مختبر نظم التشغيل — ادرس ثم اختبر نفسك",
+  heroP:"13 موضوعاً من Active Directory إلى LVM. اقرأ ملخص كل موضوع مع المثال العملي والروابط الرسمية، ثم قدّم اختبار الموضوع. تُحفظ أفضل نتائجك في هذا المتصفح.",
+  start:"ابدأ بالموضوع الأول",mockBtn:"امتحان تجريبي من 30 سؤالاً",overall:"نسبة الإتقان الكلية",of:"من",questions:"أسئلة",best:"الأفضل",notyet:"لم يُختبر",
+  study:"الدراسة",quiz:"الاختبار",example:"مثال عملي",mistakes:"أخطاء شائعة",links:"قراءة إضافية",prev:"السابق",next:"الموضوع التالي",
+  q:"السؤال",score:"النتيجة",correct:"إجابة صحيحة!",wrong:"إجابة خاطئة.",answer:"الإجابة الصحيحة",nextQ:"السؤال التالي",finish:"عرض النتيجة",
+  done:"انتهى الاختبار",retake:"أعد الاختبار",backStudy:"العودة للدراسة",review:"راجع أخطاءك",perfect:"علامة كاملة — كل الإجابات صحيحة.",
+  mockT:"امتحان تجريبي",mockP:"30 سؤالاً عشوائياً من كل المواضيع كالامتحان الحقيقي. تظهر النتائج لكل موضوع لتعرف ما تحتاج مراجعته.",begin:"ابدأ",byTopic:"النتيجة حسب الموضوع",
+  gloss:"المصطلحات",term:"المصطلح",meaning:"المعنى",labs:"تمارين عملية",labsP:"نفّذها على أجهزة افتراضية (Hyper-V أو VirtualBox أو VMware Workstation). يستغرق كل تمرين 20-40 دقيقة تقريباً.",
+  res:"مصادر تدريب مجانية",reset:"مسح نتائجي",bankNote:"من بنك أسئلة المقرر",tip:"نصيحة للامتحان:"}};
+const RES=[["https://learn.microsoft.com/en-us/training/paths/active-directory-domain-services/","Microsoft Learn — Active Directory Domain Services"],
+ ["https://www.microsoft.com/en-us/evalcenter/","Microsoft Evaluation Center — Windows Server trial"],["https://www.virtualbox.org/","Oracle VirtualBox"],
+ ["https://linuxjourney.com/","Linux Journey"],["https://overthewire.org/wargames/bandit/","OverTheWire Bandit"]];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let D=null, L=store.get('nosl601.lang','en'), best=store.get('nosl601.best',{}), Q=null;
+const $=s=>document.querySelector(s), V=()=>$('#view');
+const t=k=>S[L][k]||k, tx=o=>o&&(o[L]??o.en);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=(a,b)=>Math.round(100*a/Math.max(b,1));
+
+function applyLang(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ $('#langBtn').textContent=L==='ar'?'English':'عربي';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t))}
+function side(cur){$('#side').innerHTML=`<h4>${t('topics')}</h4>`+D.topics.map((x,i)=>{const b=best[x.id];
+ return `<a href="#${x.id}" class="${cur===x.id?'on':''}"><span>${i+1}. ${esc(tx(x.title))}</span><span class="sc">${b==null?'–':b+'%'}</span></a>`}).join('')}
+
+function home(){side();const n=D.topics.length,tried=D.topics.filter(x=>best[x.id]!=null),avg=Math.round(D.topics.reduce((s,x)=>s+(best[x.id]||0),0)/n);
+ V().innerHTML=`<section class="hero"><div><h1>${t('heroT')}</h1><p>${t('heroP')}</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn y" href="#${D.topics[0].id}">${t('start')}</a><a class="btn" href="#mock">${t('mockBtn')}</a></div></div>
+  <div class="ring"><div class="big">${avg}%</div><small>${t('overall')} · ${tried.length} ${t('of')} ${n}</small><div class="bar"><i style="width:${avg}%"></i></div></div></section>
+  <div class="cards">${D.topics.map((x,i)=>{const b=best[x.id];return `<a class="card" href="#${x.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${esc(tx(x.title))}</h3>
+  <small>${x.q.length} ${t('questions')} · ${b==null?t('notyet'):t('best')+' '+b+'%'}</small><div class="bar"><i style="width:${b||0}%"></i></div></a>`}).join('')}</div>`}
+
+function topic(id,tab,keep){const i=D.topics.findIndex(x=>x.id===id),x=D.topics[i];side(id);
+ const head=`<div class="t-head"><div><div class="n">${String(i+1).padStart(2,'0')} / ${D.topics.length}</div><h1>${esc(tx(x.title))}</h1></div>
+  <div class="tabs"><a href="#${id}" class="${tab?'':'on'}">${t('study')}</a><a href="#quiz-${id}" class="${tab?'on':''}">${t('quiz')} (${x.q.length})</a></div></div>`;
+ if(tab){V().innerHTML=head+'<div class="quiz" id="qz"></div>';if(keep&&Q&&Q.mode==='topic'&&Q.id===id)(Q.done?result():drawQ());else startQuiz(x.q.map(q=>({...q,tid:id})),'topic',id);return}
+ const prev=D.topics[i-1],next=D.topics[i+1];
+ V().innerHTML=head+`<article class="study">${tx(x.summary)}${x.diagram?`<div class="diagram">${x.diagram}</div>`:''}
+  <div class="box ex"><h4>${t('example')}</h4>${tx(x.example)}</div>
+  <div class="box mi"><h4>${t('mistakes')}</h4><ul>${tx(x.mistakes).map(m=>`<li>${m}</li>`).join('')}</ul></div>
+  <div class="box li"><h4>${t('links')}</h4><ul>${x.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></li>`).join('')}</ul></div>
+  <div class="pn">${prev?`<a class="btn ghost" href="#${prev.id}">${t('prev')}: ${esc(tx(prev.title))}</a>`:'<span></span>'}
+  <a class="btn y" href="#quiz-${id}">${t('quiz')} →</a>
+  ${next?`<a class="btn ghost" href="#${next.id}">${t('next')}: ${esc(tx(next.title))}</a>`:''}</div></article>`;
+ V().querySelectorAll('.tip b').forEach(b=>b.textContent=t('tip'));scrollTo(0,0)}
+
+function startQuiz(qs,mode,id){Q={qs:shuffle(qs).map(q=>{const order=shuffle([0,1,2,3]);return{...q,order}}),i:0,right:0,mode,id,wrong:[],picked:null};drawQ()}
+function drawQ(){const box=$('#qz');if(!box)return;const q=Q.qs[Q.i],n=Q.qs.length;
+ box.innerHTML=`<div class="qmeta"><span>${t('q')} ${Q.i+1} ${t('of')} ${n}</span><span>${t('score')}: ${Q.right}</span></div>
+ <div class="qprog"><i style="width:${pct(Q.i,n)}%"></i></div>
+ <p class="qtext" dir="auto">${tx(q.q)} ${q.bank?`<span class="bank" title="${t('bankNote')}">Bank</span>`:''}</p>
+ <div class="opts">${q.order.map((oi,k)=>`<button class="opt" type="button" data-oi="${oi}"><span class="k">${'abcd'[k]}</span><span dir="auto">${esc(tx(q.o)[oi])}</span></button>`).join('')}</div>
+ <div id="fb"></div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.oi)));if(q.picked!=null)show(q.picked)}
+function pick(oi){const q=Q.qs[Q.i],ok=oi===q.a;if(q.picked!=null)return;q.picked=oi;if(ok)Q.right++;else Q.wrong.push({q,oi});show(oi)}
+function show(oi){const q=Q.qs[Q.i],ok=oi===q.a;
+ document.querySelectorAll('.opt').forEach(b=>{const v=+b.dataset.oi;b.disabled=true;if(v===q.a)b.classList.add('ok');else if(v===oi)b.classList.add('bad')});
+ const last=Q.i===Q.qs.length-1,x=tx(q.x);
+ $('#fb').innerHTML=`<div class="fb"><b class="${ok?'ok':'bad'}">${ok?t('correct'):t('wrong')}</b> ${ok?'':t('answer')+': <b dir="auto">'+esc(tx(q.o)[q.a])+'</b>. '}${x?`<span dir="auto">${x}</span>`:''}</div>
+  <div class="qnav"><button class="btn" id="nx" type="button">${last?t('finish'):t('nextQ')}</button></div>`;
+ $('#nx').addEventListener('click',()=>{if(last)result();else{Q.i++;drawQ()}});$('#nx').focus()}
+function result(){const n=Q.qs.length,p=pct(Q.right,n);const first=!Q.done;Q.done=true;
+ if(Q.mode==='topic'&&first){if(best[Q.id]==null||p>best[Q.id]){best[Q.id]=p;store.set('nosl601.best',best)}side(Q.id)}
+ if(Q.mode==='topic')side(Q.id);
+ let by='';if(Q.mode==='mock'){const m={};Q.qs.forEach(q=>{m[q.tid]=m[q.tid]||[0,0];m[q.tid][1]++});Q.qs.forEach(q=>{if(!Q.wrong.some(w=>w.q===q))m[q.tid][0]++});
+  by=`<h3>${t('byTopic')}</h3><div class="bytopic">${D.topics.filter(x=>m[x.id]).map(x=>{const [a,b]=m[x.id],pp=pct(a,b);return `<div><a href="#${x.id}">${esc(tx(x.title))}</a><span class="bar"><i style="width:${pp}%"></i></span><span>${a}/${b}</span></div>`}).join('')}</div>`}
+ $('#qz').innerHTML=`<div class="result"><div>${t('done')}</div><div class="big">${p}%</div><div>${Q.right} / ${n}</div>
+  <div class="acts"><button class="btn y" id="again" type="button">${t('retake')}</button>${Q.mode==='topic'?`<a class="btn ghost" href="#${Q.id}">${t('backStudy')}</a>`:''}</div>
+  ${by}${Q.wrong.length?`<div class="review"><h3>${t('review')}</h3><ol>${Q.wrong.map(w=>`<li>${tx(w.q.q)}<br><span style="color:var(--bad)">✗ <bdi>${esc(tx(w.q.o)[w.oi])}</bdi></span><br><span style="color:var(--ok)">✓ <bdi>${esc(tx(w.q.o)[w.q.a])}</bdi></span></li>`).join('')}</ol></div>`:`<p>${t('perfect')}</p>`}</div>`;
+ $('#again').addEventListener('click',()=>{if(Q.mode==='mock')mock(true);else topic(Q.id,true)})}
+
+function mock(go,keep){side();V().innerHTML=`<div class="t-head"><h1>${t('mockT')}</h1></div><div class="quiz" id="qz"><p>${t('mockP')}</p><button class="btn y" id="go" type="button">${t('begin')}</button></div>`;
+ if(keep&&Q&&Q.mode==='mock'){Q.done?result():drawQ();return}
+ const run=()=>{const all=D.topics.flatMap(x=>x.q.map(q=>({...q,tid:x.id})));startQuiz(shuffle(all).slice(0,30),'mock')};
+ if(go)run();else $('#go').addEventListener('click',run)}
+
+function extras(){side();V().innerHTML=`<div class="t-head"><h1>${t('extras')}</h1></div><article class="study">
+ <h3>${t('gloss')}</h3><div class="tw"><table><thead><tr><th>${t('term')}</th><th>${t('meaning')}</th></tr></thead><tbody>${D.gloss.map(g=>`<tr><td><b dir="ltr">${esc(g.t)}</b></td><td>${esc(g[L]||g.en)}</td></tr>`).join('')}</tbody></table></div>
+ <h3>${t('labs')}</h3><p>${t('labsP')}</p><ol>${D.labs.map(l=>`<li><b>${esc(tx(l)[0])}:</b> <span dir="auto">${esc(tx(l)[1])}</span></li>`).join('')}</ol>
+ <h3>${t('res')}</h3><ul>${RES.map(([u,n])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul>
+ <p style="margin-top:30px"><button class="btn ghost" id="rst" type="button">${t('reset')}</button></p></article>`;
+ $('#rst').addEventListener('click',()=>{best={};store.set('nosl601.best',best);side()})}
+
+function route(keep){if(!D)return;keep=keep===true;applyLang();const h=location.hash.slice(1);
+ if(h.startsWith('quiz-')&&D.topics.some(x=>x.id===h.slice(5)))topic(h.slice(5),true,keep);
+ else if(D.topics.some(x=>x.id===h))topic(h,false);else if(h==='mock')mock(false,keep);else if(h==='extras')extras();else home()}
+
+$('#langBtn').addEventListener('click',()=>{L=L==='ar'?'en':'ar';store.set('nosl601.lang',L);route(true)});
+addEventListener('hashchange',route);
+applyLang();
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;route()}).catch(()=>{V().innerHTML='<p>Could not load the study content. Please reload the page.</p>'});
+}
+</script>
+</body>
+</html>
